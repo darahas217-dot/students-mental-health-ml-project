@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>Digital Wellbeing AI</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --panel: rgba(18, 26, 44, .82);
+      --panel-2: #111a2c;
+      --text: #f4f7ff;
+      --muted: #a5b0c5;
+      --line: rgba(166, 184, 218, .16);
+      --accent: #8b9cff;
+      --accent-2: #63e6c2;
+      --danger: #ff9caa;
+      --shadow: 0 24px 80px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 5%, rgba(92,111,255,.20), transparent 34rem),
+        radial-gradient(ellipse at 88% 18%, rgba(65,220,188,.10), transparent 30rem),
+        var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(9,13,24,.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.03em; }
+    .logo {
+      width: 36px; height: 36px; display: grid; place-items: center;
+      border-radius: 12px; color: #08111b; font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .navlinks { display: flex; gap: 26px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      padding: 12px 18px; border: 0; border-radius: 12px;
+      color: #08111b; background: linear-gradient(120deg, #a3adff, #68e8c6);
+      font-weight: 800; cursor: pointer; transition: transform .2s, filter .2s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+    .hero { padding: 94px 0 78px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 52px; align-items: center; }
+    .eyebrow { color: var(--accent-2); font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 16px 0 20px; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.04; letter-spacing: -.065em; }
+    .gradient { background: linear-gradient(100deg, #dce1ff, #7ee9ce); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { max-width: 650px; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
+    .text-link { color: #c9d2ed; font-weight: 700; }
+    .visual {
+      padding: 26px; border: 1px solid var(--line); border-radius: 26px;
+      background: linear-gradient(145deg, rgba(25,37,62,.9), rgba(13,20,35,.88));
+      box-shadow: var(--shadow); transform: rotate(1deg);
+    }
+    .visual-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .84rem; }
+    .orb {
+      height: 220px; margin: 22px 0; display: grid; place-items: center; border-radius: 20px;
+      background: radial-gradient(circle, rgba(111,232,201,.22), transparent 55%),
+                  linear-gradient(135deg, rgba(130,145,255,.18), rgba(99,230,194,.07));
+      border: 1px solid var(--line);
+    }
+    .orb-inner { width: 142px; height: 142px; border-radius: 50%; display: grid; place-items: center;
+      border: 1px solid rgba(157,179,255,.55); box-shadow: 0 0 55px rgba(125,145,255,.18), inset 0 0 35px rgba(99,230,194,.12); }
+    .orb-inner span { font-size: 2.5rem; }
+    .visual-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mini { padding: 13px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+    .mini b { display: block; font-size: 1.05rem; }
+    .mini small { color: var(--muted); }
+    section { padding: 62px 0; }
+    .section-head { max-width: 700px; margin-bottom: 28px; }
+    h2 { margin: 8px 0 12px; font-size: clamp(1.9rem, 4vw, 2.8rem); letter-spacing: -.045em; line-height: 1.15; }
+    .muted { color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      padding: 23px; border: 1px solid var(--line); border-radius: 19px;
+      background: var(--panel);
+    }
+    .card-icon { font-size: 1.4rem; }
+    .card h3 { margin: 12px 0 7px; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step-number { color: var(--accent-2); font-weight: 900; letter-spacing: .1em; }
+    .form-shell {
+      border: 1px solid var(--line); border-radius: 24px; padding: clamp(20px, 4vw, 38px);
+      background: linear-gradient(145deg, rgba(20,30,50,.94), rgba(13,19,33,.94));
+      box-shadow: var(--shadow);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 19px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    label { font-size: .9rem; font-weight: 700; color: #e2e8f8; }
+    .hint { color: var(--muted); font-size: .77rem; }
+    input, select {
+      width: 100%; min-height: 48px; padding: 11px 13px;
+      border: 1px solid rgba(166,184,218,.22); border-radius: 11px;
+      background: #0b1221; color: var(--text); font: inherit; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139,156,255,.13); }
+    .form-actions { margin-top: 24px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .status { min-height: 24px; color: var(--muted); font-size: .9rem; }
+    .result {
+      display: none; margin-top: 24px; padding: 24px; border-radius: 17px;
+      border: 1px solid rgba(99,230,194,.3); background: rgba(99,230,194,.07);
+    }
+    .result.show { display: block; }
+    .score { font-size: clamp(2.5rem, 7vw, 4rem); font-weight: 850; letter-spacing: -.06em; line-height: 1.15; }
+    .gauge-wrap { width: min(100%, 360px); margin: 18px auto 0; position: relative; }
+    .gauge { display: block; width: 100%; overflow: visible; }
+    .gauge-track, .gauge-progress { fill: none; stroke-width: 15; stroke-linecap: round; }
+    .gauge-track { stroke: rgba(166,184,218,.16); }
+    .gauge-progress { stroke: url(#gaugeGradient); stroke-dasharray: 0 100; transition: stroke-dasharray 1s ease; }
+    .gauge-label { fill: #a5b0c5; font-size: 11px; }
+    .gauge-score { display: flex; align-items: baseline; justify-content: center; gap: 7px; margin-top: -43px; position: relative; }
+    .gauge-score .score { font-size: clamp(2.5rem, 7vw, 3.6rem); }
+    .gauge-out-of { color: var(--muted); font-weight: 700; }
+    .gauge-caption { text-align: center; margin: 8px 0 18px; }
+    .notice { margin-top: 18px; padding: 14px 16px; border-left: 3px solid var(--accent); background: rgba(139,156,255,.07); color: var(--muted); font-size: .86rem; }
+    footer { padding: 30px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding-top: 65px; gap: 34px; }
+      .visual { max-width: 540px; transform: none; }
+      .cards, .steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .nav { min-height: 66px; }
+      .navlinks { display: none; }
+      .nav .btn { padding: 10px 12px; font-size: .82rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      section { padding: 46px 0; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="logo">D</span><span>Digital Wellbeing AI</span></a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#process">How it works</a><a href="#assessment">Assessment</a>
+    </nav>
+    <a class="btn" href="#assessment">Start assessment ↗</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">Data-driven wellbeing insights</div>
+      <h1>Understand your digital life. <span class="gradient">Explore your wellbeing.</span></h1>
+      <p class="lead">Explore how screen use, study routines, sleep, physical activity and other lifestyle factors relate to a machine-learning-based score.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#assessment">Get started ↗</a>
+        <a class="text-link" href="#process">Discover how it works →</a>
+      </div>
+      <p class="muted" style="font-size:.86rem;margin-top:26px">A student project exploring data, technology and digital wellbeing.</p>
+    </div>
+    <div class="visual" aria-label="Decorative digital wellbeing illustration">
+      <div class="visual-top"><span>YOUR DIGITAL HABITS</span><span>12 data points</span></div>
+      <div class="orb"><div class="orb-inner"><span>✳</span></div></div>
+      <div class="visual-bottom">
+        <div class="mini"><b>12 inputs</b><small>Lifestyle features</small></div>
+        <div class="mini"><b>ML-powered</b><small>Model estimate</small></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">A closer look</div>
+        <h2>Small habits. A broader picture.</h2>
+        <p class="muted">This project uses a trained machine-learning pipeline to estimate the score associated with a set of lifestyle and social-media inputs.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="card-icon">◷</div><h3>Digital activity</h3><p>Explore daily platform use, unlock frequency and the purpose behind online activity.</p></article>
+        <article class="card"><div class="card-icon">⌁</div><h3>Daily routine</h3><p>Include study time, physical activity and sleep duration as model inputs.</p></article>
+        <article class="card"><div class="card-icon">✳</div><h3>Personal context</h3><p>Provide academic, demographic and grouped-country categories used by the model.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">The process</div>
+        <h2>From your inputs to a model prediction.</h2>
+        <p class="muted">The website sends your entries to the FastAPI backend. The backend passes them to the saved machine-learning pipeline and returns its numerical prediction.</p>
+      </div>
+      <div class="steps">
+        <article class="card"><div class="step-number">01</div><h3>Share the inputs</h3><p>Complete the fields using categories that match the training dataset.</p></article>
+        <article class="card"><div class="step-number">02</div><h3>Model processes data</h3><p>The backend formats the inputs and sends them through the saved ML pipeline.</p></article>
+        <article class="card"><div class="step-number">03</div><h3>View the result</h3><p>The website displays the model's predicted numerical score.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="assessment">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Your assessment</div>
+        <h2>Enter your information.</h2>
+        <p class="muted">Complete all 12 fields. The category options below use the labels visible in your dataset.</p>
+      </div>
+      <div class="form-shell">
+        <form id="predictionForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="Age">Age</label>
+              <input id="Age" name="Age" type="number" min="1" max="100" step="1" placeholder="e.g. 21" required>
+            </div>
+            <div class="field">
+              <label for="Gender">Gender</label>
+              <select id="Gender" name="Gender" required><option value="">Select gender</option><option>Male</option><option>Female</option></select>
+            </div>
+            <div class="field">
+              <label for="Academic_Level">Academic level</label>
+              <select id="Academic_Level" name="Academic_Level" required>
+                <option value="">Select academic level</option><option>Undergraduate</option><option>Graduate</option><option>High School</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="Most_Used_Platform">Most-used platform</label>
+              <select id="Most_Used_Platform" name="Most_Used_Platform" required>
+                <option value="">Select platform</option>
+                <option>Facebook</option><option>LinkedIn</option><option>Instagram</option><option>Snapchat</option>
+                <option>Twitter</option><option>YouTube</option><option>TikTok</option><option>LINE</option>
+                <option>KakaoTalk</option><option>VKontakte</option><option>WhatsApp</option><option>WeChat</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="Purpose_Of_Use">Purpose of use</label>
+              <select id="Purpose_Of_Use" name="Purpose_Of_Use" required>
+                <option value="">Select purpose</option><option>Networking</option><option>Education</option><option>Entertainment</option><option>News</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="Avg_Daily_Usage_Hours">Average daily usage (hours)</label>
+              <input id="Avg_Daily_Usage_Hours" name="Avg_Daily_Usage_Hours" type="number" min="0" max="24" step="0.1" placeholder="e.g. 4.5" required>
+            </div>
+            <div class="field">
+              <label for="Daily_Unlocks">Daily unlocks</label>
+              <input id="Daily_Unlocks" name="Daily_Unlocks" type="number" min="0" step="1" placeholder="e.g. 60" required>
+            </div>
+            <div class="field">
+              <label for="Study_Hours">Study hours per day</label>
+              <input id="Study_Hours" name="Study_Hours" type="number" min="0" max="24" step="0.1" placeholder="e.g. 5" required>
+            </div>
+            <div class="field">
+              <label for="Physical_Activity_Hours">Physical activity hours per day</label>
+              <input id="Physical_Activity_Hours" name="Physical_Activity_Hours" type="number" min="0" max="24" step="0.1" placeholder="e.g. 1" required>
+            </div>
+            <div class="field">
+              <label for="Sleep_Hours_Per_Night">Sleep hours per night</label>
+              <input id="Sleep_Hours_Per_Night" name="Sleep_Hours_Per_Night" type="number" min="3.6" max="9.9" step="0.1" placeholder="3.6–9.9 hours (dataset range)" required>
+              <span class="hint">Enter a value within the observed dataset range: 3.6–9.9 hours.</span>
+            </div>
+            <div class="field">
+              <label for="Stress_Level">Stress level</label>
+              <select id="Stress_Level" name="Stress_Level" required>
+                <option value="">Select stress level</option><option>Low</option><option>Medium</option><option>High</option><option>Very High</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="grouped_con">Country / region group</label>
+              <select id="grouped_con" name="grouped_con" required>
+                <option value="">Select country group</option>
+                <option>India</option><option>USA</option><option>Canada</option><option>Australia</option>
+                <option>UK</option><option>Germany</option><option>Mexico</option><option>Turkey</option>
+                <option>France</option><option>Other</option>
+              </select>
+              <span class="hint">Countries outside the nine individual groups are represented as “Other” in your grouped feature.</span>
+            </div>
+          </div>
+          <div class="notice">This is an educational ML demonstration, not a medical assessment or diagnosis. For this project, higher scores represent better mental wellbeing and lower scores represent poorer mental wellbeing. The gauge uses a 0–10 display scale; it is a visual aid, not a clinical rating. This model is for educational exploration, not diagnosis. Avoid entering identifying or sensitive personal details.</div>
+          <div class="form-actions">
+            <button class="btn" id="submitBtn" type="submit">Generate prediction ↗</button>
+            <span class="status" id="status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+        <div class="result" id="result" aria-live="polite">
+          <div class="eyebrow">Model-predicted mental health score</div>
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 240 145" role="img" aria-label="Semicircular score gauge from zero to ten">
+              <defs>
+                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ff8797"/>
+                  <stop offset="52%" stop-color="#f4c76b"/>
+                  <stop offset="100%" stop-color="#63e6c2"/>
+                </linearGradient>
+              </defs>
+              <path class="gauge-track" d="M 20 120 A 100 100 0 0 1 220 120" pathLength="100"/>
+              <path class="gauge-progress" id="gaugeProgress" d="M 20 120 A 100 100 0 0 1 220 120" pathLength="100"/>
+              <text x="20" y="141" class="gauge-label" text-anchor="middle">0</text>
+              <text x="220" y="141" class="gauge-label" text-anchor="middle">10</text>
+            </svg>
+            <div class="gauge-score"><span class="score" id="score">—</span><span class="gauge-out-of">/ 10</span></div>
+          </div>
+          <p class="muted gauge-caption" id="scoreCaption">A higher score represents a better result according to this project's score interpretation.</p>
+          <p class="muted" id="scoreAdvice" style="margin:0 0 18px" aria-live="polite"></p>
+          <p class="muted" style="margin-bottom:0">The gauge uses a 0–10 display scale. It is a visual aid, not a clinical rating or diagnosis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Digital Wellbeing AI · Student ML project · For educational exploration only, not a diagnostic or clinical tool.</div></footer>
+
+<script>
+  const form = document.getElementById("predictionForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const statusEl = document.getElementById("status");
+  const resultEl = document.getElementById("result");
+  const scoreEl = document.getElementById("score");
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const formData = new FormData(form);
+    const payload = {
+      Age: Number(formData.get("Age")),
+      Gender: formData.get("Gender"),
+      Academic_Level: formData.get("Academic_Level"),
+      Most_Used_Platform: formData.get("Most_Used_Platform"),
+      Purpose_Of_Use: formData.get("Purpose_Of_Use"),
+      Avg_Daily_Usage_Hours: Number(formData.get("Avg_Daily_Usage_Hours")),
+      Daily_Unlocks: Number(formData.get("Daily_Unlocks")),
+      Study_Hours: Number(formData.get("Study_Hours")),
+      Physical_Activity_Hours: Number(formData.get("Physical_Activity_Hours")),
+      Sleep_Hours_Per_Night: Number(formData.get("Sleep_Hours_Per_Night")),
+      Stress_Level: formData.get("Stress_Level"),
+      grouped_con: formData.get("grouped_con")
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Generating…";
+    statusEl.textContent = "Sending your inputs to the model…";
+    resultEl.classList.remove("show");
+
+    try {
+      const response = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        const detail = typeof data.detail === "string" ? data.detail : "Please check the entered values.";
+        throw new Error(detail);
+      }
+      if (typeof data.mental_health_score !== "number" || !Number.isFinite(data.mental_health_score)) {
+        throw new Error("The server returned an unexpected response.");
+      }
+
+      const predictedScore = data.mental_health_score;
+      scoreEl.textContent = predictedScore.toFixed(2);
+
+      // Visualize the model output on a 0–10 semicircular gauge.
+      // This does not change or reinterpret the model prediction.
+      const gaugePercent = Math.max(0, Math.min(100, predictedScore * 10));
+      document.getElementById("gaugeProgress").style.strokeDasharray =
+        `${gaugePercent} 100`;
+
+      const caption = document.getElementById("scoreCaption");
+      caption.textContent = predictedScore >= 7
+        ? "Higher score: better according to this project's score interpretation."
+        : predictedScore >= 5
+          ? "Mid-range score on this project's 0–10 display scale."
+          : "Lower score: lower according to this project's score interpretation.";
+
+      const advice = document.getElementById("scoreAdvice");
+      advice.textContent = predictedScore >= 7
+        ? "Yay, this is a positive result in the project's score scale. Keep making time for the routines and people that help you feel balanced."
+        : predictedScore >= 5
+          ? "This result is in the middle range. Small steps like taking a screen break, drinking some water, and keeping a steady sleep routine may support your day."
+          : "This result is on the lower end of the project's scale, but it does not define you. Try a small reset—drink water, rest, or talk with someone you trust if things feel tough.";
+
+      resultEl.classList.add("show");
+      statusEl.textContent = "Prediction completed.";
+      resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (error) {
+      statusEl.textContent = error.message || "Could not connect to the prediction server.";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Generate prediction ↗";
+    }
+  });
+</script>
+</body>
+</html>
